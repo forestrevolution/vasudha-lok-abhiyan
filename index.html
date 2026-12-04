@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>वसुधा लोक अभियान | वन क्रांति - जन क्रांति</title>
+  <meta name="theme-color" content="#11703A" />
+  <link rel="manifest" href="manifest.json" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans Devanagari', sans-serif; background-color: #f4faf7; color: #1e293b; }
+    .sky-banner { background: linear-gradient(135deg, #0ea5e9 0%, #11703A 100%); }
+    .tab-active { color: #11703A; border-top: 3px solid #11703A; background-color: #ecfdf5; font-weight: 700; }
+    @media print {
+      .no-print { display: none !important; }
+      #idCardModal { position: static !important; background: none !important; }
+    }
+  </style>
+</head>
+<body class="pb-20">
+
+  <!-- Top Header -->
+  <header class="sky-banner text-white shadow-md sticky top-0 z-40 no-print">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <div class="text-xs opacity-90">॥ माता भूमिः पुत्रोऽहं पृथिव्याः वसुधैव कुटुम्बकम् ॥</div>
+        <h1 class="text-lg md:text-2xl font-extrabold tracking-tight">वसुधा लोक अभियान <span class="text-amber-300 text-sm font-semibold">(वन क्रांति - जन क्रांति)</span></h1>
+      </div>
+      <button id="installAppBtn" onclick="installPWA()" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs md:text-sm px-3 py-2 rounded-full shadow transition flex items-center gap-1.5">
+        <span>📲</span> <span>मोबाइल ऐप इंस्टॉल करें</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-5xl mx-auto px-4 pt-5 space-y-6">
+
+    <!-- TAB 1: HOME -->
+    <section id="tab-home" class="tab-section space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-6 text-center space-y-3">
+        <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full">राष्ट्र एवं मानवता को समर्पित खुला विचार-मंच</span>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-emerald-900 leading-snug">
+          "मानव का उत्थान, वसुधा का सम्मान — सबको भरपेट अन्न, समान शिक्षा, स्थानीय रोजगार और निरोग जीवन का वरदान।"
+        </h2>
+        <p class="text-slate-600 max-w-2xl mx-auto text-sm md:text-base">
+          विकास ऐसा हो जो धरती का श्रृंगार करे, उसका संहार नहीं। यह मंच धर्म, जाति, लिंग और क्षेत्र के भेदभाव से पूर्णतः मुक्त रहकर प्रकृति-केंद्रित राष्ट्रनिर्माण के लिए समर्पित है।
+        </p>
+        <div class="pt-2 flex flex-wrap justify-center gap-3">
+          <button onclick="switchTab('join')" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-5 py-2.5 rounded-xl shadow text-sm">✍️ अभियान से जुड़ें / सुझाव दें</button>
+          <button onclick="switchTab('kavach')" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-5 py-2.5 rounded-xl shadow text-sm">🌿 कवच-ग्राम मॉडल देखें</button>
+        </div>
+      </div>
+
+      <!-- Live Sankalp Meter -->
+      <div class="bg-gradient-to-r from-emerald-900 to-teal-800 text-white rounded-2xl p-5 shadow">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h3 class="text-lg font-bold text-amber-300">🌱 जन-सहभागिता एवं हरित संकल्प मीटर</h3>
+            <p class="text-xs text-emerald-100">अपने क्षेत्र में किए गए कार्य दर्ज कर अभियान को गति दें</p>
+          </div>
+          <div class="flex gap-4 text-center">
+            <div class="bg-white/10 px-4 py-2 rounded-xl">
+              <div id="treeCount" class="text-2xl font-extrabold text-amber-300">501</div>
+              <div class="text-xs">संकल्पित वृक्ष</div>
+            </div>
+            <div class="bg-white/10 px-4 py-2 rounded-xl">
+              <div id="pondCount" class="text-2xl font-extrabold text-sky-300">21</div>
+              <div class="text-xs">ग्राम तालाब</div>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="addCounter('tree')" class="bg-amber-400 text-slate-900 font-bold text-xs px-3 py-2 rounded-lg hover:bg-amber-300">+1 वृक्ष संकल्प</button>
+            <button onclick="addCounter('pond')" class="bg-sky-300 text-slate-900 font-bold text-xs px-3 py-2 rounded-lg hover:bg-sky-200">+1 तालाब सेवा</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Cards -->
+      <div class="grid md:grid-cols-3 gap-4">
+        <div onclick="switchTab('kavach')" class="cursor-pointer bg-white p-5 rounded-2xl border border-slate-200 hover:border-emerald-500 transition shadow-sm">
+          <div class="text-2xl mb-2">🏡</div>
+          <h4 class="font-bold text-emerald-900">आत्मनिर्भर कवच-ग्राम</h4>
+          <p class="text-xs text-slate-600 mt-1">ग्राम तालाब, पंचवटी, बीज स्वराज, काउनॉमिक्स और सौर ऊर्जा के 5 स्तंभ।</p>
+        </div>
+        <div onclick="switchTab('equality')" class="cursor-pointer bg-white p-5 rounded-2xl border border-slate-200 hover:border-emerald-500 transition shadow-sm">
+          <div class="text-2xl mb-2">🤝</div>
+          <h4 class="font-bold text-emerald-900">40-40-10-5-5 समावेश</h4>
+          <p class="text-xs text-slate-600 mt-1">महिला, पुरुष, दिव्यांग, आदिवासी और किन्नर समुदाय की सुनिश्चित भागीदारी।</p>
+        </div>
+        <div onclick="switchTab('quiz')" class="cursor-pointer bg-white p-5 rounded-2xl border border-slate-200 hover:border-emerald-500 transition shadow-sm">
+          <div class="text-2xl mb-2">📝</div>
+          <h4 class="font-bold text-emerald-900">वसुधा-नेतृत्व स्व-परीक्षा</h4>
+          <p class="text-xs text-slate-600 mt-1">वैचारिक, पर्यावरणीय और संवैधानिक समझ जांचने हेतु 10 प्रश्नों की प्रश्नोत्तरी।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: KAVACH GRAM -->
+    <section id="tab-kavach" class="tab-section hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-100">
+        <h2 class="text-xl font-extrabold text-emerald-900 mb-1">आत्मनिर्भर, आपदा-सक्षम "कवच-ग्राम" के 5 स्तंभ</h2>
+        <p class="text-xs text-slate-500 mb-4">आधार: गौ • गंगा • गाँव और जन-भागीदारी</p>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-sky-50 border border-sky-200">
+            <h3 class="font-bold text-sky-900">1. ग्राम तालाब (जल स्वराज)</h3>
+            <p class="text-xs text-slate-700 mt-1">प्रत्येक गाँव में अतिक्रमण-मुक्त जीवित तालाब, वर्षा जल संचयन और ग्राम सभा द्वारा संरक्षण।</p>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+            <h3 class="font-bold text-emerald-900">2. पंचवटी (पाँच पवित्र वृक्ष)</h3>
+            <p class="text-xs text-slate-700 mt-1">पीपल, बरगद, बेल, आँवला और अशोक का रोपण; 3 वर्ष तक जीवित वृक्षों के आधार पर मूल्यांकन।</p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+            <h3 class="font-bold text-amber-900">3. बीज स्वराज (देशी बीज बैंक)</h3>
+            <p class="text-xs text-slate-700 mt-1">ग्राम स्तर पर सामुदायिक बीज बैंक और रसायन-मुक्त प्राकृतिक कृषि से किसानों की समृद्धि।</p>
+          </div>
+          <div class="p-4 rounded-xl bg-orange-50 border border-orange-200">
+            <h3 class="font-bold text-orange-900">4. काउनॉमिक्स (चक्रीय अर्थव्यवस्था)</h3>
+            <p class="text-xs text-slate-700 mt-1">गोबर व जैविक कचरे से बायोगैस, बायो-सीएनजी और जैविक खाद बनाकर स्थानीय रोजगार सृजन।</p>
+          </div>
+          <div class="p-4 rounded-xl bg-purple-50 border border-purple-200 md:col-span-2">
+            <h3 class="font-bold text-purple-900">5. सौर मथानी व पिरामिड आश्रय</h3>
+            <p class="text-xs text-slate-700 mt-1">सौर ऊर्जा व जैव-ऊर्जा से ऊर्जा स्वराज तथा बाढ़, सूखा, लू व भूकंप से सुरक्षित स्थानीय भंडार व आश्रय।</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- First 100 Days Checklist -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h3 class="text-lg font-extrabold text-emerald-900 mb-3">✅ पहले 100 दिन: अपने गाँव/वार्ड में करने योग्य 5 सरल कार्य</h3>
+        <div class="space-y-2 text-sm">
+          <label class="flex items-center gap-2 p-2.5 bg-slate-50 rounded-lg cursor-pointer">
+            <input type="checkbox" class="w-4 h-4 accent-emerald-700"> <span>1. जल-स्रोतों, वृक्षों, निराश्रित पशुओं और बेरोजगार युवाओं का स्थानीय सर्वे करना।</span>
+          </label>
+          <label class="flex items-center gap-2 p-2.5 bg-slate-50 rounded-lg cursor-pointer">
+            <input type="checkbox" class="w-4 h-4 accent-emerald-700"> <span>2. एक तालाब या कुएं की श्रमदान से सफाई करना (आवश्यक अनुमति सहित)।</span>
+          </label>
+          <label class="flex items-center gap-2 p-2.5 bg-slate-50 rounded-lg cursor-pointer">
+            <input type="checkbox" class="w-4 h-4 accent-emerald-700"> <span>3. विद्यालय या सार्वजनिक स्थल पर पंचवटी और देशी बीज-बैंक की शुरुआत करना।</span>
+          </label>
+          <label class="flex items-center gap-2 p-2.5 bg-slate-50 rounded-lg cursor-pointer">
+            <input type="checkbox" class="w-4 h-4 accent-emerald-700"> <span>4. महिला, दिव्यांग, आदिवासी व किन्नर साथियों के साथ जन-संवाद आयोजित करना।</span>
+          </label>
+          <label class="flex items-center gap-2 p-2.5 bg-slate-50 rounded-lg cursor-pointer">
+            <input type="checkbox" class="w-4 h-4 accent-emerald-700"> <span>5. प्रत्येक कार्य का 'पहले और बाद' का चित्र व विवरण पारदर्शिता के साथ साझा करना।</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: EQUALITY & INTERFAITH -->
+    <section id="tab-equality" class="tab-section hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-100">
+        <h2 class="text-xl font-extrabold text-emerald-900 mb-1">समावेशी प्रतिनिधित्व ढाँचा: 40 - 40 - 10 - 5 - 5</h2>
+        <p class="text-xs text-slate-600 mb-4">निर्णय की मेज पर समाज का हर वर्ग बैठे (20 सदस्यीय समिति का उदाहरण):</p>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-xs font-bold mb-4">
+          <div class="p-3 rounded-xl bg-pink-100 text-pink-900">40% महिलाएं<br>(8 स्थान)</div>
+          <div class="p-3 rounded-xl bg-blue-100 text-blue-900">40% पुरुष<br>(8 स्थान)</div>
+          <div class="p-3 rounded-xl bg-amber-100 text-amber-900">10% दिव्यांग<br>(2 स्थान)</div>
+          <div class="p-3 rounded-xl bg-emerald-100 text-emerald-900">5% वंचित/आदिवासी<br>(1 स्थान)</div>
+          <div class="p-3 rounded-xl bg-purple-100 text-purple-900 col-span-2 sm:col-span-1">5% किन्नर समुदाय<br>(1 स्थान)</div>
+        </div>
+        <p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl">
+          <strong>विशेष नियम:</strong> धर्म, जाति या लिंग के आधार पर भेदभाव का पूर्ण निषेध। स्वच्छ आपराधिक छवि सबके लिए अनिवार्य; 5% वंचित/आदिवासी वर्ग को शैक्षणिक शर्त में छूट।
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-100">
+        <h3 class="text-lg font-extrabold text-emerald-900 mb-3">🕊️ सर्वधर्म प्रकृति-दर्शन (सभी धर्मों का साझा संदेश)</h3>
+        <div class="space-y-3 text-xs md:text-sm">
+          <div class="p-3 rounded-xl bg-orange-50 border-l-4 border-orange-500">
+            <strong>सनातन / हिंदू परंपरा:</strong> अथर्ववेद का उद्घोष <em>"माता भूमिः पुत्रोऽहं पृथिव्याः"</em> धरती को माता और पंचमहाभूतों को देवतुल्य मानता है।
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50 border-l-4 border-emerald-600">
+            <strong>इस्लाम धर्म:</strong> मनुष्य को पृथ्वी का 'खलीफा' (संरक्षक) बताया गया है और वृक्षारोपण को <em>'सदका-ए-जारिया'</em> (निरंतर पुण्य) कहा गया है।
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 border-l-4 border-amber-500">
+            <strong>सिख धर्म:</strong> श्री गुरु नानक देव जी की वाणी <em>"पवणु गुरु पाणी पिता माता धरति महतु"</em> प्रकृति के प्रति सर्वोच्च सम्मान सिखाती है।
+          </div>
+          <div class="p-3 rounded-xl bg-sky-50 border-l-4 border-sky-500">
+            <strong>ईसाई धर्म:</strong> बाइबिल (उत्पत्ति 2:15) के अनुसार ईश्वर ने मनुष्य को पृथ्वी रूपी बगीचे की देखभाल और रक्षा करने के लिए नियुक्त किया है।
+          </div>
+          <div class="p-3 rounded-xl bg-purple-50 border-l-4 border-purple-500">
+            <strong>बौद्ध एवं जैन धर्म:</strong> <em>"अहिंसा परमो धर्मः"</em> और <em>"परस्परोपग्रहो जीवानाम्"</em> समस्त जीव-जगत के प्रति करुणा और सह-अस्तित्व सिखाते हैं।
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SELF QUIZ -->
+    <section id="tab-quiz" class="tab-section hidden">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-100 space-y-4">
+        <h2 class="text-xl font-extrabold text-emerald-900">📝 वसुधा-नेतृत्व एवं वैचारिक स्व-परीक्षा</h2>
+        <p class="text-xs text-slate-600">अपनी वैचारिक व पर्यावरणीय समझ जांचें:</p>
+        <div id="quizContainer" class="space-y-4 text-sm"></div>
+        <button onclick="checkQuiz()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-5 py-2.5 rounded-xl shadow text-sm">परिणाम देखें</button>
+        <div id="quizResult" class="hidden p-4 rounded-xl font-bold text-center"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: JOIN & DIGITAL CARD -->
+    <section id="tab-join" class="tab-section hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-100">
+        <h2 class="text-xl font-extrabold text-emerald-900 mb-1">✍️ वसुधा लोक अभियान से जुड़ें एवं सुझाव दें</h2>
+        <p class="text-xs text-slate-600 mb-4">विवरण भरें और तुरंत अपना डिजिटल 'वसुधा प्रहरी' सहभागिता कार्ड प्राप्त करें:</p>
+        <form id="joinForm" onsubmit="generateCard(event)" class="grid md:grid-cols-2 gap-4 text-sm">
+          <div>
+            <label class="block font-semibold mb-1">पूरा नाम *</label>
+            <input type="text" id="userName" required placeholder="जैसे: राम सिंह यादव" class="w-full border rounded-xl p-2.5">
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">गाँव / शहर एवं राज्य *</label>
+            <input type="text" id="userCity" required placeholder="जैसे: कानपुर, उत्तर प्रदेश" class="w-full border rounded-xl p-2.5">
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">कार्यक्षेत्र / परिचय</label>
+            <input type="text" id="userRole" placeholder="जैसे: किसान, शिक्षक, छात्र, समाजसेवी" class="w-full border rounded-xl p-2.5">
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">प्रमुख संकल्प चुनें</label>
+            <select id="userPledge" class="w-full border rounded-xl p-2.5">
+              <option>वृक्षारोपण एवं पंचवटी संरक्षण</option>
+              <option>तालाब पुनर्जीवन एवं जल स्वराज</option>
+              <option>प्राकृतिक खेती एवं देशी बीज बैंक</option>
+              <option>सर्वधर्म समरसता एवं युवा जागरूकता</option>
+            </select>
+          </div>
+          <div class="md:col-span-2">
+            <label class="block font-semibold mb-1">राष्ट्र-निर्माण हेतु आपका सुझाव (वैकल्पिक)</label>
+            <textarea id="userSuggestion" rows="2" placeholder="अपने विचार लिखें..." class="w-full border rounded-xl p-2.5"></textarea>
+          </div>
+          <div class="md:col-span-2">
+            <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl shadow">🪪 डिजिटल वसुधा प्रहरी कार्ड बनाएं</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Contact Footer -->
+      <div class="bg-slate-800 text-slate-200 rounded-2xl p-5 text-xs space-y-1">
+        <div class="font-bold text-white text-sm">संपर्क एवं विचार-आमंत्रण केंद्र:</div>
+        <div>संयोजक: <strong>राम सिंह यादव</strong> | ई-मेल: <strong>yadav.rsingh@gmail.com</strong></div>
+        <div>आधिकारिक ब्लॉग: <a href="https://www.theforestrevolution.blogspot.com" target="_blank" class="text-amber-300 underline">www.theforestrevolution.blogspot.com</a></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Digital ID Card Modal -->
+  <div id="idCardModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border-2 border-emerald-700">
+      <div class="sky-banner text-white p-4 text-center">
+        <div class="text-[11px]">॥ माता भूमिः पुत्रोऽहं पृथिव्याः वसुधैव कुटुम्बकम् ॥</div>
+        <h3 class="text-xl font-extrabold">वसुधा लोक अभियान</h3>
+        <div class="text-xs text-amber-300 font-semibold">वसुधा प्रहरी — सहभागिता पहचान पत्र</div>
+      </div>
+      <div class="p-5 space-y-2 text-sm">
+        <div><strong>नाम:</strong> <span id="cardName" class="text-emerald-900 font-bold"></span></div>
+        <div><strong>स्थान:</strong> <span id="cardCity"></span></div>
+        <div><strong>परिचय:</strong> <span id="cardRole"></span></div>
+        <div><strong>संकल्प:</strong> <span id="cardPledge" class="text-emerald-700 font-semibold"></span></div>
+        <div class="pt-2 border-t text-xs text-slate-600 italic">
+          "मैं प्रतिज्ञा करता/करती हूँ कि धर्म, जाति व लिंग भेदभाव से ऊपर उठकर प्रतिवर्ष कम से कम 5 वृक्ष लगाकर उनकी रक्षा करूँगा/करूँगी।"
+        </div>
+      </div>
+      <div class="bg-slate-100 p-3 flex justify-between gap-2 no-print">
+        <button onclick="window.print()" class="bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg">🖨️ प्रिंट / PDF सेव करें</button>
+        <button onclick="document.getElementById('idCardModal').classList.add('hidden')" class="bg-slate-300 text-slate-800 text-xs font-bold px-4 py-2 rounded-lg">बंद करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Mobile Navigation Bar -->
+  <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 shadow-lg z-40 no-print">
+    <div class="max-w-5xl mx-auto grid grid-cols-5 text-center text-[11px] font-medium text-slate-600">
+      <button onclick="switchTab('home')" id="nav-home" class="py-2.5 tab-active">🏠<br>अभियान</button>
+      <button onclick="switchTab('kavach')" id="nav-kavach" class="py-2.5">🌿<br>कवच-ग्राम</button>
+      <button onclick="switchTab('equality')" id="nav-equality" class="py-2.5">🤝<br>समानता</button>
+      <button onclick="switchTab('quiz')" id="nav-quiz" class="py-2.5">📝<br>परीक्षा</button>
+      <button onclick="switchTab('join')" id="nav-join" class="py-2.5">🪪<br>जुड़ें/कार्ड</button>
+    </div>
+  </nav>
+
+  <script>
+    // Tab Navigation
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+      document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('tab-active'));
+      document.getElementById('nav-' + tabName).classList.add('tab-active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Counters
+    let trees = parseInt(localStorage.getItem('vld_trees') || '501');
+    let ponds = parseInt(localStorage.getItem('vld_ponds') || '21');
+    document.getElementById('treeCount').innerText = trees;
+    document.getElementById('pondCount').innerText = ponds;
+
+    function addCounter(type) {
+      if (type === 'tree') {
+        trees++;
+        localStorage.setItem('vld_trees', trees);
+        document.getElementById('treeCount').innerText = trees;
+      } else {
+        ponds++;
+        localStorage.setItem('vld_ponds', ponds);
+        document.getElementById('pondCount').innerText = ponds;
+      }
+    }
+
+    // Quiz Data
+    const questions = [
+      { q: "1. 'माता भूमिः पुत्रोऽहं पृथिव्याः' का शासन में क्या अर्थ है?", opts: ["भूमि का असीमित दोहन", "पृथ्वी हमारी माता है और मनुष्य उसका संरक्षक है", "केवल शहरी विकास"], ans: 1 },
+      { q: "2. वसुधा लोक अभियान का समावेशी प्रतिनिधित्व अनुपात क्या है?", opts: ["50-50", "40-40-10-5-5", "33-33-33"], ans: 1 },
+      { q: "3. 'काउनॉमिक्स' का मुख्य आधार क्या है?", opts: ["गोबर व जैविक कचरे से बायोगैस, खाद और रोजगार", "केवल रासायनिक खेती", "विदेशी आयात"], ans: 0 },
+      { q: "4. वृक्षारोपण की सफलता किससे मापी जाएगी?", opts: ["लगाए गए पौधों की गिनती से", "3 वर्ष बाद जीवित बचे वृक्षों से", "केवल फोटो खिंचवाने से"], ans: 1 },
+      { q: "5. पंचवटी में कौन-से पाँच पवित्र वृक्ष शामिल हैं?", opts: ["पीपल, बरगद, बेल, आँवला और अशोक", "केवल यूकेलिप्टस", "केवल सजावटी पौधे"], ans: 0 }
+    ];
+
+    const qContainer = document.getElementById('quizContainer');
+    questions.forEach((item, idx) => {
+      let html = `<div class="p-3 bg-slate-50 rounded-xl"><div class="font-bold mb-2">${item.q}</div>`;
+      item.opts.forEach((opt, oIdx) => {
+        html += `<label class="block py-1 cursor-pointer"><input type="radio" name="q${idx}" value="${oIdx}" class="mr-2 accent-emerald-700">${opt}</label>`;
+      });
+      html += `</div>`;
+      qContainer.innerHTML += html;
+    });
+
+    function checkQuiz() {
+      let score = 0;
+      questions.forEach((item, idx) => {
+        const sel = document.querySelector(`input[name="q${idx}"]:checked`);
+        if (sel && parseInt(sel.value) === item.ans) score++;
+      });
+      const res = document.getElementById('quizResult');
+      res.classList.remove('hidden');
+      res.className = "p-4 rounded-xl font-bold text-center bg-emerald-100 text-emerald-900";
+      res.innerText = `आपका स्कोर: ${score} / ${questions.length} — वसुधा-रक्षा के प्रति आपकी जागरूकता सराहनीय है!`;
+    }
+
+    // Generate ID Card
+    function generateCard(e) {
+      e.preventDefault();
+      document.getElementById('cardName').innerText = document.getElementById('userName').value;
+      document.getElementById('cardCity').innerText = document.getElementById('userCity').value;
+      document.getElementById('cardRole').innerText = document.getElementById('userRole').value || 'नागरिक सहयोगी';
+      document.getElementById('cardPledge').innerText = document.getElementById('userPledge').value;
+      document.getElementById('idCardModal').classList.remove('hidden');
+    }
+
+    // Service Worker & PWA Install
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+    function installPWA() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt = null;
+      } else {
+        alert("इस वेबसाइट को अपने मोबाइल में ऐप की तरह इंस्टॉल करने के लिए ब्राउज़र के मेनू (⋮ या Share) में जाकर 'Add to Home Screen' या 'Install App' पर क्लिक करें।");
+      }
+    }
+  </script>
+</body>
+</html>
